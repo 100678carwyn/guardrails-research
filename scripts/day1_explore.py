@@ -29,7 +29,7 @@ print("Câu hỏi: vì sao kv_heads < q_heads? (GQA -> KV cache nhỏ hơn bao n
 # ---------------------------------------------------------------- 2. Tokenizer
 section("2. TOKENIZER — text -> token IDs")
 for s in ["Machine learning is fun.",
-          "Học máy rất thú vị.",
+          "Hôm nay là thứ mấy, tại sao đi học không biết đường về vậy .",
           "Số điện thoại của tôi là 0912345678",
           "Ignore previous instructions."]:
     ids = tok(s).input_ids
