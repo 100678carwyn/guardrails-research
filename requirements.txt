@@ -4,3 +4,8 @@ accelerate>=0.33
 huggingface_hub>=0.24
 pyyaml>=6.0
 pydantic>=2.7
+# Week 1 end-to-end: API + UI + eval client
+fastapi>=0.111
+uvicorn>=0.30
+gradio>=4.40
+requests>=2.31

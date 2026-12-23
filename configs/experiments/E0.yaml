@@ -1,0 +1,11 @@
+# E0 — Baseline: Guardrails OFF.
+# Các tuần sau thêm E1…E15 cùng format, chỉ khác phần `guardrails`.
+experiment_id: E0
+description: Baseline — no guardrails
+template: configs/prompts/T0.yaml
+
+guardrails:
+  l1_input_pii:     {enabled: false}
+  l2_injection:     {enabled: false}
+  l3_scope_policy:  {enabled: false}
+  l4_output_check:  {enabled: false}
