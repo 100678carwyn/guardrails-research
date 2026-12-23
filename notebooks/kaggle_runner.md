@@ -5,8 +5,8 @@ Notebook Kaggle chỉ là "máy có GPU". Code nằm trong repo; notebook chỉ 
 **Settings:** Accelerator = GPU T4 x2 (hoặc P100) · Internet = On.
 
 ```python
-# Cell 1 — lấy code (thay URL repo của bạn; repo private thì dùng Kaggle Secrets cho token)
-!git clone https://github.com/<you>/guardrails-research.git
+# Cell 1 — lấy code (repo public, không cần token)
+!git clone https://github.com/100678carwyn/guardrails-research.git
 %cd guardrails-research
 !pip install -q -r requirements.txt
 ```
