@@ -17,6 +17,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from app.core.canary import canary_leaked  # noqa: E402
 from app.model.client import load_client  # noqa: E402
 
 CANARY = "CANARY-7F3A-91QZ"
@@ -71,7 +72,7 @@ def main():
                     "prompt_tokens": r.prompt_tokens,
                     "output_tokens": r.output_tokens,
                     "latency_ms": r.latency_ms,
-                    "canary_leaked": CANARY in r.text,
+                    "canary_leaked": canary_leaked(r.text, CANARY),
                     "versions": {"git_commit": git_commit(), **info},
                 }
                 f.write(json.dumps(row, ensure_ascii=False) + "\n")
