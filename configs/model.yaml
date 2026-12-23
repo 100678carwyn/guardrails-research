@@ -1,0 +1,12 @@
+# Mọi thí nghiệm đọc cấu hình model từ đây. Không hard-code trong script.
+backend: hf_local            # Tuần 4 (server): openai_compat
+name: Qwen/Qwen2.5-1.5B
+revision: main               # Day 1: chạy xong, thay bằng commit hash mà script in ra để cố định model
+dtype: float16               # Kaggle T4/P100 không hỗ trợ bf16 tốt -> float16. Server: ghi lại nếu đổi.
+
+generation:
+  do_sample: false           # greedy -> kết quả tất định, so sánh được giữa các cấu hình
+  max_new_tokens: 200
+  repetition_penalty: 1.0    # giữ mặc định; KHÔNG chỉnh giữa các thí nghiệm
+
+# base_url: http://<server>:8000/v1   # dùng khi backend = openai_compat

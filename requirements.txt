@@ -1,0 +1,6 @@
+# Week 1 — inference only. Kaggle đã có sẵn torch; chỉ cần cài phần còn thiếu.
+transformers>=4.45
+accelerate>=0.33
+huggingface_hub>=0.24
+pyyaml>=6.0
+pydantic>=2.7
