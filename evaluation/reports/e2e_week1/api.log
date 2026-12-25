@@ -1,0 +1,61 @@
+INFO:     Started server process [48]
+INFO:     Waiting for application startup.
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798175197.927093      48 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:45378 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45388 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45398 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36664 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36678 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36690 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49562 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39208 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50778 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50792 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49296 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49298 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48912 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50332 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50338 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50354 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55224 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55234 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53202 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53206 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45000 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45006 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36742 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58282 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35456 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35468 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35688 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35696 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33094 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50012 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50018 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43078 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43082 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54012 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54024 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57308 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57310 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37358 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56088 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56098 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58182 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58186 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58202 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53188 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51794 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51810 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51818 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38842 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38852 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44032 - "POST /chat HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [48]

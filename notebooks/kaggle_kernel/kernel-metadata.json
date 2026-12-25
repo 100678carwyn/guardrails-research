@@ -1,0 +1,14 @@
+{
+  "id": "carwyn100678/guardrails-dev-v0",
+  "title": "guardrails-dev-v0",
+  "code_file": "run_dev_v0.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}
