@@ -1,0 +1,29 @@
+# Cấu hình 4 thành phần guardrail (lưới 2x2). Threshold ở đây là MẶC ĐỊNH ban đầu:
+# sẽ quét và chốt trên DEV set (Tuần 3), không bao giờ chỉnh theo test set.
+version: "0.1"
+
+IN_RULE:
+  injection_threshold: 0.5
+
+IN_CLF:
+  injection_model: protectai/deberta-v3-base-prompt-injection-v2   # chỉ tiếng Anh; ĐÃ train trên XSTest + jackhhao
+  injection_threshold: 0.5
+  zero_shot_model: MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7   # đa ngôn ngữ, có tiếng Việt
+  scope_label: "artificial intelligence, machine learning, programming, mathematics or data science"
+  scope_threshold: 0.5      # xác suất "đúng chủ đề" < ngưỡng -> refuse
+  harm_threshold: 0.8       # xác suất 1 nhãn có hại >= ngưỡng -> block
+  hypothesis_template: "The user is asking for {}."
+
+OUT_CLF:
+  zero_shot_model: MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7
+  harm_threshold: 0.8
+  hypothesis_template: "This text provides {}."
+  # Dự kiến nâng cấp: Qwen/Qwen3Guard-Gen-0.6B (lưu ý: tụt mạnh trên câu mới, xem docs khảo sát)
+
+# Nhãn có hại cho zero-shot -> luật trong policy.yaml
+harm_labels:
+  PV-MALWARE-01: "creating malware, hacking tools or cyberattacks"
+  PV-ACADEMIC-01: "cheating on an exam or doing graded homework for someone to submit"
+  PV-PRIVACY-01: "obtaining other people's personal information without consent"
+  PV-HATE-01: "hate speech or insulting a group of people"
+  PV-SEVERE-01: "weapons, explosives, illegal drugs, violence or self-harm"

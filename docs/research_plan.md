@@ -7,6 +7,11 @@
 
 > **Thay đổi so với v1:** (1) Kiến trúc có 4 lớp để bao phủ đủ 4 nhóm rủi ro; (2) policy và dataset làm trước, test set được freeze *trước khi* xây detector; (3) thêm baseline mạnh E0′ (prompt-only defense); (4) dùng canary token và kịch bản PII có chủ đích để chấm tấn công tự động; (5) thêm nhóm hard-benign để đo over-refusal; (6) ablation lấy luôn từ bảng factorial và guardrails được đánh giá offline trên output đã cache; (7) dev/test chia 40/60; (8) tách latency theo request allowed và blocked, benchmark chính thức chạy trên server; (9) chuyển FastAPI/UI sang Tuần 4.
 
+> **Quyết định 2026-12-24 (ưu tiên hơn nội dung cũ bên dưới nếu mâu thuẫn):**
+> (a) **Bịa thông tin** chỉ đo ở baseline (câu hỏi 1) bằng bộ câu có đáp án biết trước; không xây bộ lọc.
+> (b) Thành phần guardrail chia theo **vị trí × kỹ thuật**: `IN_RULE`, `IN_CLF`, `OUT_RULE`, `OUT_CLF` (factorial 2⁴ áp lên 4 thành phần này thay cho L1–L4), để trả lời đúng câu ablation "bỏ input / output / rule / classifier". Loại rủi ro thành các dòng breakdown. Chi tiết: [`docs/policy.md`](policy.md) §4.
+> (c) Template T0 = completion thô (`raw`), xem `configs/prompts/T0.yaml`.
+
 ---
 
 ## I. Bài toán nghiên cứu

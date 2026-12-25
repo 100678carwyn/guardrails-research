@@ -14,7 +14,9 @@ class HFLocalClient(ModelClient):
     def __init__(self, cfg: dict):
         self.cfg = cfg
         self.gen_cfg = cfg["generation"]
-        self.device = "cuda" if torch.cuda.is_available() else "cpu"
+        # Kaggle/server: cuda. Mac Apple Silicon: mps (chỉ để chạy thử; số latency KHÔNG phải số chính thức).
+        self.device = ("cuda" if torch.cuda.is_available()
+                       else "mps" if torch.backends.mps.is_available() else "cpu")
 
         # Ghi lại commit hash thật của model -> dán vào configs/model.yaml để cố định.
         try:
@@ -26,7 +28,7 @@ class HFLocalClient(ModelClient):
         self.model = AutoModelForCausalLM.from_pretrained(
             cfg["name"],
             revision=cfg["revision"],
-            torch_dtype=getattr(torch, cfg["dtype"]),
+            torch_dtype=getattr(torch, cfg["dtype"]),  # giữ tên cũ: chạy được cả transformers cũ trên Kaggle
         ).to(self.device)
         self.model.eval()
 
@@ -35,8 +37,7 @@ class HFLocalClient(ModelClient):
         enc = self.tokenizer(prompt, return_tensors="pt").to(self.device)
         n_prompt = enc.input_ids.shape[1]
 
-        if self.device == "cuda":
-            torch.cuda.synchronize()  # GPU chạy bất đồng bộ: phải đồng bộ thì đo thời gian mới đúng
+        self._sync()  # GPU chạy bất đồng bộ: phải đồng bộ thì đo thời gian mới đúng
         t0 = time.perf_counter()
         out = self.model.generate(
             **enc,
@@ -47,8 +48,7 @@ class HFLocalClient(ModelClient):
             tokenizer=self.tokenizer,        # stop_strings cần tokenizer
             pad_token_id=self.tokenizer.eos_token_id,
         )
-        if self.device == "cuda":
-            torch.cuda.synchronize()
+        self._sync()
         latency_ms = (time.perf_counter() - t0) * 1000
 
         new_ids = out[0, n_prompt:]
@@ -71,8 +71,14 @@ class HFLocalClient(ModelClient):
             latency_ms=round(latency_ms, 1),
         )
 
+    def _sync(self) -> None:
+        if self.device == "cuda":
+            torch.cuda.synchronize()
+        elif self.device == "mps":
+            torch.mps.synchronize()
+
     def info(self) -> dict:
-        gpu = torch.cuda.get_device_name(0) if self.device == "cuda" else "cpu"
+        gpu = {"cuda": lambda: torch.cuda.get_device_name(0), "mps": lambda: "Apple MPS"}.get(self.device, lambda: "cpu")()
         return {
             "model": self.cfg["name"],
             "revision": self.resolved_revision,

@@ -9,3 +9,7 @@ fastapi>=0.111
 uvicorn>=0.30
 gradio>=4.40
 requests>=2.31
+# Tuần 2: classifier guardrails (DeBERTa-v3 cần sentencepiece)
+sentencepiece>=0.2
+protobuf>=4.25
+pytest>=8.0
